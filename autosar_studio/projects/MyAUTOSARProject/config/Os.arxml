@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>Os</SHORT-NAME>
+      <ELEMENTS>
+        <OS-MODULE-CONFIGURATION>
+          <PARAMETER>
+            <SHORT-NAME>OsTickFrequency</SHORT-NAME>
+            <VALUE>1000</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>OsNumberOfCores</SHORT-NAME>
+            <VALUE>1</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>OsStackMonitoring</SHORT-NAME>
+            <VALUE>True</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>OsUseGetServiceId</SHORT-NAME>
+            <VALUE>True</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>OsUseParameterAccess</SHORT-NAME>
+            <VALUE>True</VALUE>
+          </PARAMETER>
+        </OS-MODULE-CONFIGURATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>

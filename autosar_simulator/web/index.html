@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AUTOSAR ECU Simulator - Full Featured</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #1a1a1a; color: #fff; }
+        .container { max-width: 1800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #4CAF50; margin-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin: 20px 0; }
+        .card { background: #2d2d2d; padding: 20px; border-radius: 8px; border-left: 4px solid #4CAF50; }
+        .card h3 { color: #4CAF50; margin-bottom: 15px; }
+        .sensor { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #444; }
+        .sensor:last-child { border-bottom: none; }
+        .value { font-size: 1.5em; font-weight: bold; color: #4CAF50; }
+        .unit { font-size: 0.8em; color: #888; }
+        button { background: #4CAF50; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; margin: 5px; font-size: 14px; }
+        button:hover { background: #45a049; }
+        button.danger { background: #f44336; }
+        button.danger:hover { background: #da190b; }
+        button.secondary { background: #2196F3; }
+        button.secondary:hover { background: #0b7dda; }
+        .status-bar { background: #2d2d2d; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .status-bar span { margin-right: 20px; }
+        .log { background: #1a1a1a; color: #0f0; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 200px; overflow-y: auto; }
+        .gauge { width: 100%; height: 20px; background: #444; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .gauge-fill { height: 100%; background: linear-gradient(90deg, #4CAF50, #8BC34A); transition: width 0.3s; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #444; }
+        th { background: #333; }
+        .dtc-high { color: #f44336; }
+        .dtc-medium { color: #ff9800; }
+        .dtc-low { color: #ffeb3b; }
+        input[type="range"] { width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚗 AUTOSAR ECU Simulator - Full Featured</h1>
+        <p style="color: #888; margin-bottom: 20px;">Complete Engine Control Unit with diagnostics, calibration, and monitoring</p>
+
+        <div class="status-bar">
+            <span>Engine: <strong id="engine-state">OFF</strong></span>
+            <span>Session: <strong id="diag-session">Default</strong></span>
+            <span>DTCs: <strong id="dtc-count">0</strong></span>
+            <span>CAN TX: <strong id="can-tx">0</strong></span>
+            <span>Uptime: <strong id="uptime">0</strong>s</span>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🎮 Engine Control</h3>
+                <button onclick="startEngine()">▶️ Start Engine</button>
+                <button class="danger" onclick="stopEngine()">⏹️ Stop Engine</button>
+                <hr style="margin: 15px 0; border-color: #444;">
+                <h4>Throttle Position: <span id="throttle-value">0</span>%</h4>
+                <input type="range" min="0" max="100" value="0" id="throttle-slider" oninput="setThrottle(this.value)">
+                <hr style="margin: 15px 0; border-color: #444;">
+                <h4>Gear Selection</h4>
+                <button class="secondary" onclick="setGear(0)">P</button>
+                <button class="secondary" onclick="setGear(1)">R</button>
+                <button class="secondary" onclick="setGear(2)">N</button>
+                <button class="secondary" onclick="setGear(3)">D</button>
+                <button class="secondary" onclick="setGear(4)">S</button>
+            </div>
+
+            <div class="card">
+                <h3>🌡️ Engine Sensors</h3>
+                <div class="sensor">
+                    <span>Temperature:</span>
+                    <span class="value" id="engine-temp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="sensor">
+                    <span>RPM:</span>
+                    <span class="value" id="engine-rpm">--</span>
+                    <span class="unit">RPM</span>
+                </div>
+                <div class="sensor">
+                    <span>Load:</span>
+                    <span class="value" id="engine-load">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="sensor">
+                    <span>Coolant Temp:</span>
+                    <span class="value" id="coolant-temp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="sensor">
+                    <span>Oil Temp:</span>
+                    <span class="value" id="oil-temp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+                <div class="sensor">
+                    <span>Oil Pressure:</span>
+                    <span class="value" id="oil-pressure">--</span>
+                    <span class="unit">PSI</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🚙 Vehicle Sensors</h3>
+                <div class="sensor">
+                    <span>Speed:</span>
+                    <span class="value" id="vehicle-speed">--</span>
+                    <span class="unit">km/h</span>
+                </div>
+                <div class="sensor">
+                    <span>Battery:</span>
+                    <span class="value" id="battery">--</span>
+                    <span class="unit">V</span>
+                </div>
+                <div class="sensor">
+                    <span>Fuel Level:</span>
+                    <span class="value" id="fuel-level">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="sensor">
+                    <span>Intake Temp:</span>
+                    <span class="value" id="intake-temp">--</span>
+                    <span class="unit">°C</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚙️ Actuators</h3>
+                <div class="sensor">
+                    <span>Fuel Injection:</span>
+                    <span class="value" id="fuel-inj">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="fuel-inj-gauge"></div>
+                </div>
+                <div class="sensor">
+                    <span>Ignition Timing:</span>
+                    <span class="value" id="ign-timing">--</span>
+                    <span class="unit">°</span>
+                </div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="ign-timing-gauge"></div>
+                </div>
+                <div class="sensor">
+                    <span>Cooling Fan:</span>
+                    <span class="value" id="cooling-fan">--</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="gauge">
+                    <div class="gauge-fill" id="cooling-fan-gauge"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📡 CAN Messages (Recent)</h3>
+                <div class="log" id="can-log"></div>
+            </div>
+
+            <div class="card">
+                <h3>🔧 Diagnostic Services</h3>
+                <button class="secondary" onclick="readVIN()">Read VIN</button>
+                <button class="secondary" onclick="readDTCs()">Read DTCs</button>
+                <button class="danger" onclick="clearDTCs()">Clear DTCs</button>
+                <hr style="margin: 15px 0; border-color: #444;">
+                <h4>Stored DTCs:</h4>
+                <div id="dtc-list" style="max-height: 150px; overflow-y: auto;">No DTCs</div>
+            </div>
+
+            <div class="card">
+                <h3>💾 NvM Blocks</h3>
+                <button class="secondary" onclick="viewNvM()">View All Blocks</button>
+                <button class="secondary" onclick="saveCalibration()">Save Calibration</button>
+                <div id="nvm-data" style="max-height: 150px; overflow-y: auto; margin-top: 10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let engineState = 0;
+
+        function updateStatus() {
+            fetch('/api/status')
+                .then(r => r.json())
+                .then(data => {
+                    // Engine state
+                    const states = ['OFF', 'CRANKING', 'RUNNING', 'STALLED'];
+                    document.getElementById('engine-state').textContent = states[data.engine_state] || 'UNKNOWN';
+                    engineState = data.engine_state;
+
+                    // Engine sensors
+                    document.getElementById('engine-temp').textContent = Math.round(data.engine_temp);
+                    document.getElementById('engine-rpm').textContent = Math.round(data.engine_rpm);
+                    document.getElementById('engine-load').textContent = Math.round(data.engine_load);
+                    document.getElementById('coolant-temp').textContent = Math.round(data.coolant_temp);
+                    document.getElementById('oil-temp').textContent = Math.round(data.oil_temp);
+                    document.getElementById('oil-pressure').textContent = Math.round(data.oil_pressure);
+                    document.getElementById('intake-temp').textContent = Math.round(data.intake_temp);
+
+                    // Vehicle
+                    document.getElementById('vehicle-speed').textContent = Math.round(data.vehicle_speed);
+                    document.getElementById('battery').textContent = data.battery_voltage.toFixed(1);
+                    document.getElementById('fuel-level').textContent = Math.round(data.fuel_level);
+
+                    // Actuators
+                    document.getElementById('fuel-inj').textContent = Math.round(data.fuel_injection);
+                    document.getElementById('ign-timing').textContent = Math.round(data.ignition_timing);
+                    document.getElementById('cooling-fan').textContent = Math.round(data.cooling_fan);
+
+                    // Gauges
+                    document.getElementById('fuel-inj-gauge').style.width = data.fuel_injection + '%';
+                    document.getElementById('ign-timing-gauge').style.width = (data.ignition_timing / 50 * 100) + '%';
+                    document.getElementById('cooling-fan-gauge').style.width = data.cooling_fan + '%';
+
+                    // Status bar
+                    document.getElementById('dtc-count').textContent = data.dtc_count;
+                    document.getElementById('can-tx').textContent = data.can_tx_count;
+                    document.getElementById('uptime').textContent = data.uptime.toFixed(1);
+
+                    // Throttle
+                    document.getElementById('throttle-value').textContent = Math.round(data.throttle);
+                });
+        }
+
+        function updateCANMessages() {
+            fetch('/api/can_messages')
+                .then(r => r.json())
+                .then(data => {
+                    const log = document.getElementById('can-log');
+                    log.innerHTML = data.messages.slice(-10).map(msg =>
+                        `[${msg.id.toString(16).toUpperCase().padStart(3, '0')}] ${msg.name}: ${msg.data.map(b =>
+                            b.toString(16).toUpperCase().padStart(2, '0')).join(' ')}`
+                    ).join('<br>');
+                });
+        }
+
+        function startEngine() {
+            fetch('/api/control/engine', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({action: 'start'})
+            });
+        }
+
+        function stopEngine() {
+            fetch('/api/control/engine', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({action: 'stop'})
+            });
+        }
+
+        function setThrottle(value) {
+            document.getElementById('throttle-value').textContent = value;
+            fetch('/api/control/throttle', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({value: parseInt(value)})
+            });
+        }
+
+        function setGear(gear) {
+            fetch('/api/control/gear', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({gear: gear})
+            });
+        }
+
+        function readVIN() {
+            alert('VIN: VIN1234567890ABCDE');
+        }
+
+        function readDTCs() {
+            fetch('/api/dtcs')
+                .then(r => r.json())
+                .then(data => {
+                    const list = document.getElementById('dtc-list');
+                    if (data.dtcs.length === 0) {
+                        list.innerHTML = 'No DTCs stored';
+                    } else {
+                        list.innerHTML = data.dtcs.map(dtc =>
+                            `<div class="dtc-${dtc.priority.toLowerCase()}">${dtc.code}: ${dtc.name} [${dtc.priority}]</div>`
+                        ).join('');
+                    }
+                });
+        }
+
+        function clearDTCs() {
+            fetch('/api/diagnostic/clear_dtc', {method: 'POST'})
+                .then(() => {
+                    document.getElementById('dtc-list').innerHTML = 'DTCs cleared';
+                    setTimeout(readDTCs, 1000);
+                });
+        }
+
+        function viewNvM() {
+            fetch('/api/nvm_blocks')
+                .then(r => r.json())
+                .then(data => {
+                    const display = document.getElementById('nvm-data');
+                    display.innerHTML = '<pre style="font-size: 11px;">' +
+                        JSON.stringify(data, null, 2) + '</pre>';
+                });
+        }
+
+        function saveCalibration() {
+            alert('Calibration saved to NvM Block 1');
+        }
+
+        setInterval(updateStatus, 250);
+        setInterval(updateCANMessages, 1000);
+        setInterval(readDTCs, 5000);
+        updateStatus();
+        updateCANMessages();
+    </script>
+</body>
+</html>

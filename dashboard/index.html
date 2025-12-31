@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUTOSAR Classic Platform - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AUTOSAR Classic Platform</h1>
+            <p class="subtitle">Open Source Automotive Software Architecture</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul>
+                <li><a href="#overview" class="active">Overview</a></li>
+                <li><a href="#modules">Modules</a></li>
+                <li><a href="#boards">Boards</a></li>
+                <li><a href="#development">Development</a></li>
+                <li><a href="#simulation">Simulation</a></li>
+                <li><a href="#documentation">Documentation</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="overview" class="section active">
+            <h2>Project Overview</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>About</h3>
+                    <p>Fork of the Arctic Core - an open source AUTOSAR embedded platform based on AUTOSAR 3.1 specification.</p>
+                </div>
+                <div class="card">
+                    <h3>Version</h3>
+                    <p id="version-info">Loading...</p>
+                </div>
+                <div class="card">
+                    <h3>License</h3>
+                    <p>Open Source - Check LICENSE.md for details</p>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="module-count">0</div>
+                    <div class="stat-label">Modules</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="board-count">0</div>
+                    <div class="stat-label">Supported Boards</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="driver-count">0</div>
+                    <div class="stat-label">Drivers</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="modules" class="section">
+            <h2>AUTOSAR Modules</h2>
+            <div class="module-grid" id="module-list">
+                <div class="module-card">
+                    <h3>Communication</h3>
+                    <p>Communication stack modules including CAN, LIN, FlexRay, and Ethernet</p>
+                    <ul>
+                        <li>CAN Transport Protocol</li>
+                        <li>LIN Interface</li>
+                        <li>FlexRay Driver</li>
+                        <li>LwIP TCP/IP Stack</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <h3>Diagnostic</h3>
+                    <p>Diagnostic Communication Manager and related services</p>
+                    <ul>
+                        <li>DCM - Diagnostic Communication Manager</li>
+                        <li>DEM - Diagnostic Event Manager</li>
+                        <li>DET - Development Error Tracer</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <h3>Drivers</h3>
+                    <p>Hardware abstraction and low-level drivers</p>
+                    <ul>
+                        <li>ADC - Analog to Digital Converter</li>
+                        <li>PWM - Pulse Width Modulation</li>
+                        <li>SPI - Serial Peripheral Interface</li>
+                        <li>ICU - Input Capture Unit</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <h3>Memory</h3>
+                    <p>Memory management and non-volatile memory services</p>
+                    <ul>
+                        <li>NVM - Non-Volatile Memory Manager</li>
+                        <li>EA - EEPROM Abstraction</li>
+                        <li>FEE - Flash EEPROM Emulation</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <h3>System Services</h3>
+                    <p>Operating system and system service modules</p>
+                    <ul>
+                        <li>OS - Operating System</li>
+                        <li>EcuM - ECU State Manager</li>
+                        <li>ComM - Communication Manager</li>
+                        <li>BswM - Basic Software Mode Manager</li>
+                    </ul>
+                </div>
+                <div class="module-card">
+                    <h3>Safety & Security</h3>
+                    <p>Safety and security mechanisms</p>
+                    <ul>
+                        <li>WdgM - Watchdog Manager</li>
+                        <li>E2E - End-to-End Protection</li>
+                        <li>Crypto Service Manager</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="boards" class="section">
+            <h2>Supported Boards</h2>
+            <div class="board-search">
+                <input type="text" id="board-search" placeholder="Search boards...">
+            </div>
+            <div class="board-list" id="board-list">
+                <p>Loading board information...</p>
+            </div>
+        </section>
+
+        <section id="development" class="section">
+            <h2>AUTOSAR Development</h2>
+
+            <div class="alert-info">
+                <h3>Complete AUTOSAR Development Environment</h3>
+                <p>Software Components, Hardware Abstraction, ARXML Configuration, RTE Generation, and BSW Integration</p>
+            </div>
+
+            <div class="dev-workflow">
+                <h3>Development Workflow</h3>
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <div class="workflow-number">1</div>
+                        <h4>Define Architecture</h4>
+                        <p>Create ARXML files or use templates</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">2</div>
+                        <h4>Generate Code</h4>
+                        <p>Use gen_buffer.py for code generation</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">3</div>
+                        <h4>Configure BSW</h4>
+                        <p>Edit module configuration files</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">4</div>
+                        <h4>Develop SWCs</h4>
+                        <p>Implement application logic</p>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-number">5</div>
+                        <h4>Build & Deploy</h4>
+                        <p>Compile and flash to ECU</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dev-features">
+                <div class="dev-feature-card">
+                    <h3>🧩 Software Components (SWC)</h3>
+                    <p>Develop application-level software components with RTE interface</p>
+                    <ul>
+                        <li>Runnable entities (periodic/event-triggered)</li>
+                        <li>Port-based communication (S/R, C/S)</li>
+                        <li>RTE type definitions in <code>include/rte/</code></li>
+                        <li>Integration with BSW modules</li>
+                    </ul>
+                    <div class="code-snippet">
+                        <pre><code>void MySwc_10ms_Runnable(void) {
+    uint16 sensorValue;
+    Rte_Read_SensorPort(&sensorValue);
+    // Process data
+    Rte_Write_ActuatorPort(result);
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="dev-feature-card">
+                    <h3>⚙️ Hardware Abstraction (HAL/MCAL)</h3>
+                    <p>Configure microcontroller abstraction layer drivers</p>
+                    <ul>
+                        <li>25+ MCAL drivers (CAN, SPI, ADC, PWM, etc.)</li>
+                        <li>Board-specific configurations</li>
+                        <li>45+ supported development boards</li>
+                        <li>Multi-architecture support (PPC, ARM, TriCore)</li>
+                    </ul>
+                    <div class="code-snippet">
+                        <pre><code>// boards/my_board/config/Can_Cfg.h
+#define CAN_NUMBER_OF_CONTROLLERS  2
+#define CAN_BAUDRATE_500KBPS       500</code></pre>
+                    </div>
+                </div>
+
+                <div class="dev-feature-card">
+                    <h3>📄 ARXML Configuration</h3>
+                    <p>Generate code from AUTOSAR XML configuration files</p>
+                    <ul>
+                        <li>ARXML registration and code generation</li>
+                        <li>Module configuration generation</li>
+                        <li>CLI generation tool (gen_buffer.py)</li>
+                        <li>Eclipse/ArcGen integration</li>
+                    </ul>
+                    <div class="code-snippet">
+                        <pre><code>python gen_buffer.py register \\
+    --project MyECU \\
+    --arxml system.arxml
+python gen_buffer.py generate --project MyECU</code></pre>
+                    </div>
+                </div>
+
+                <div class="dev-feature-card">
+                    <h3>🔗 Runtime Environment (RTE)</h3>
+                    <p>Generated communication layer between SWCs and BSW</p>
+                    <ul>
+                        <li>Port-based abstraction</li>
+                        <li>Type definitions per module</li>
+                        <li>Memory mapping generation</li>
+                        <li>Mode management APIs</li>
+                    </ul>
+                    <div class="code-snippet">
+                        <pre><code>// RTE initialization
+Rte_Start();
+
+// Port communication
+Rte_Read_Port_Data(&value);
+Rte_Write_Port_Data(value);
+Rte_Call_ServerOp(param);</code></pre>
+                    </div>
+                </div>
+
+                <div class="dev-feature-card">
+                    <h3>📦 Base Software (BSW)</h3>
+                    <p>60+ AUTOSAR BSW modules for complete ECU functionality</p>
+                    <ul>
+                        <li><strong>Communication:</strong> 33 modules (CAN, FlexRay, Ethernet)</li>
+                        <li><strong>Diagnostic:</strong> 8 modules (DCM, DEM, FiM)</li>
+                        <li><strong>Memory:</strong> 7 modules (NvM, Fee, Ea)</li>
+                        <li><strong>System:</strong> 10 modules (EcuM, Os, StbM)</li>
+                    </ul>
+                    <a href="../BSW_MODULE_REFERENCE.md" class="btn-secondary" target="_blank">View BSW Reference</a>
+                </div>
+
+                <div class="dev-feature-card">
+                    <h3>🔨 Build System</h3>
+                    <p>Comprehensive build system with multi-compiler support</p>
+                    <ul>
+                        <li>GNU Make-based build system</li>
+                        <li>Multiple toolchains (GCC, IAR, GHS, DIAB)</li>
+                        <li>Board-specific configurations</li>
+                        <li>Modular compilation</li>
+                    </ul>
+                    <div class="code-snippet">
+                        <pre><code>make BOARDDIR=my_board \\
+     CROSS_COMPILE=powerpc-eabi- \\
+     BDIR=my_project \\
+     all</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-start-dev">
+                <h3>🚀 Quick Start: Create Your First AUTOSAR Project</h3>
+                <p>Use our project creation script to quickly set up a new AUTOSAR ECU project:</p>
+                <div class="code-snippet">
+                    <pre><code># Create new project
+./create_autosar_project.sh my_ecu_project
+
+# Build project
+cd classic-platform
+make BOARDDIR=my_ecu_project \\
+     BDIR=my_ecu_project \\
+     all</code></pre>
+                </div>
+                <p>The script creates a complete project structure with:</p>
+                <ul class="feature-list">
+                    <li>✓ Software component templates</li>
+                    <li>✓ BSW module configurations</li>
+                    <li>✓ Main application file</li>
+                    <li>✓ Build configuration</li>
+                    <li>✓ Project README</li>
+                </ul>
+            </div>
+
+            <div class="dev-resources">
+                <h3>📚 Development Resources</h3>
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <h4>Complete Development Guide</h4>
+                        <p>200+ page guide covering all aspects of AUTOSAR development</p>
+                        <a href="../AUTOSAR_DEVELOPMENT_GUIDE.md" target="_blank" class="resource-link">Read Guide →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4>BSW Module Reference</h4>
+                        <p>Complete reference for 60+ BSW modules with APIs and configurations</p>
+                        <a href="../BSW_MODULE_REFERENCE.md" target="_blank" class="resource-link">View Reference →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Project Creation Script</h4>
+                        <p>Automated script to create new AUTOSAR projects with templates</p>
+                        <a href="#" class="resource-link">create_autosar_project.sh →</a>
+                    </div>
+                    <div class="resource-card">
+                        <h4>Example Configurations</h4>
+                        <p>Browse 45+ board configurations and BSW examples</p>
+                        <a href="../classic-platform/boards/generic/config/" target="_blank" class="resource-link">View Examples →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="architecture-diagram">
+                <h3>AUTOSAR Architecture Layers</h3>
+                <div class="layer-diagram">
+                    <div class="layer app-layer">
+                        <strong>Application Layer (SWC)</strong>
+                        <p>Software Components, Application Logic</p>
+                    </div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer rte-layer">
+                        <strong>Runtime Environment (RTE)</strong>
+                        <p>Component Communication, Port Mapping</p>
+                    </div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer bsw-layer">
+                        <strong>Base Software (BSW)</strong>
+                        <p>Services, ECU Abstraction, MCAL Drivers</p>
+                    </div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer hw-layer">
+                        <strong>Microcontroller Hardware</strong>
+                        <p>ECU Hardware, Peripherals, Communication</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation" class="section">
+            <h2>AUTOSAR Simulation</h2>
+
+            <div class="alert-info">
+                <h3>Simulate AUTOSAR Without Hardware</h3>
+                <p>Test and develop AUTOSAR applications using various simulation options - no physical ECU required!</p>
+            </div>
+
+            <div class="simulation-options">
+                <div class="sim-card">
+                    <div class="sim-icon">🖥️</div>
+                    <h3>GNU/Linux Board</h3>
+                    <p>Run AUTOSAR directly on your Mac/Linux system as a native application</p>
+                    <div class="sim-features">
+                        <span class="feature-badge easy">Easy</span>
+                        <span class="feature-badge">No Cross-Compiler</span>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code>make BOARDDIR=gnulinux \
+     BDIR=examples/simple all
+./examples/simple/obj_gnulinux/simple</code></pre>
+                    </div>
+                </div>
+
+                <div class="sim-card">
+                    <div class="sim-icon">🌐</div>
+                    <h3>lwIP Unix Simulator</h3>
+                    <p>Full TCP/IP stack simulator with HTTP server, Telnet, and TAP networking</p>
+                    <div class="sim-features">
+                        <span class="feature-badge easy">Easiest</span>
+                        <span class="feature-badge">Network Testing</span>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code>cd communication/lwip-2.0.3/contrib/ports/unix/unixsim/
+make
+sudo ./simhost
+# Access: http://192.168.0.2</code></pre>
+                    </div>
+                </div>
+
+                <div class="sim-card">
+                    <div class="sim-icon">⚡</div>
+                    <h3>PowerPC Simulators</h3>
+                    <p>Simulate PowerPC MCUs (MPC551x, MPC5554) without hardware</p>
+                    <div class="sim-features">
+                        <span class="feature-badge moderate">Moderate</span>
+                        <span class="feature-badge">MCU Accurate</span>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code>make BOARDDIR=mpc551xsim \
+     CROSS_COMPILE=powerpc-eabi- \
+     BDIR=examples/simple all</code></pre>
+                    </div>
+                </div>
+
+                <div class="sim-card">
+                    <div class="sim-icon">🔍</div>
+                    <h3>T32 Debugger</h3>
+                    <p>Advanced simulation with Lauterbach TRACE32 debugger</p>
+                    <div class="sim-features">
+                        <span class="feature-badge advanced">Advanced</span>
+                        <span class="feature-badge">Full Debug</span>
+                    </div>
+                    <div class="code-snippet">
+                        <pre><code>make BOARDDIR=mpc551xsim \
+     USE_T32_SIM=y \
+     BDIR=examples/simple all</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulation-guide">
+                <h3>📘 Complete Simulation Guide</h3>
+                <p>For detailed instructions, troubleshooting, and advanced simulation options:</p>
+                <a href="../SIMULATION_GUIDE.md" class="btn-primary" target="_blank">View Complete Simulation Guide</a>
+            </div>
+
+            <div class="quick-start">
+                <h3>Quick Start: Test Network Simulator</h3>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Build Simulator</h4>
+                            <p>Navigate to lwIP directory and compile</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Run Simulator</h4>
+                            <p>Execute ./simhost (requires root)</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Test Connection</h4>
+                            <p>Ping 192.168.0.2 or visit http://192.168.0.2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="simulator-boards">
+                <h3>Available Simulator Boards</h3>
+                <div class="board-tags">
+                    <span class="board-tag">mpc551xsim</span>
+                    <span class="board-tag">mpc5554sim</span>
+                    <span class="board-tag">gnulinux</span>
+                    <span class="board-tag">linux</span>
+                    <span class="board-tag">no_os</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="documentation" class="section">
+            <h2>Documentation</h2>
+            <div class="doc-grid">
+                <div class="doc-card">
+                    <h3>Getting Started</h3>
+                    <p>Learn how to build and compile the AUTOSAR platform</p>
+                    <div class="doc-links">
+                        <a href="#build-instructions">Build Instructions</a>
+                    </div>
+                </div>
+                <div class="doc-card">
+                    <h3>API Documentation</h3>
+                    <p>Explore the LwIP and module API documentation</p>
+                    <div class="doc-links">
+                        <a href="../classic-platform/communication/lwip-2.0.3/doc/doxygen/output/index.html" target="_blank">LwIP Doxygen</a>
+                    </div>
+                </div>
+                <div class="doc-card">
+                    <h3>Architecture</h3>
+                    <p>Understand the AUTOSAR layered architecture</p>
+                    <div class="doc-links">
+                        <a href="#architecture">View Architecture</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="build-info">
+                <h3>Build Instructions</h3>
+                <div class="code-block">
+                    <pre><code># Build example for MPC551x simulator
+make BOARDDIR=mpc551xsim \
+     CROSS_COMPILE=/opt/powerpc-eabi/bin/powerpc-eabi- \
+     BDIR=examples/simple all
+
+# Clean all build artifacts
+make clean_all
+
+# Get help
+make help</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AUTOSAR Classic Platform - Fork of Arctic Core</p>
+            <p><a href="https://github.com/openAUTOSAR/classic-platform" target="_blank">View on GitHub</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

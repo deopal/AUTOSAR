@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>EcuM</SHORT-NAME>
+      <ELEMENTS>
+        <ECUM-MODULE-CONFIGURATION>
+          <PARAMETER>
+            <SHORT-NAME>EcuMMainFunctionPeriod</SHORT-NAME>
+            <VALUE>10</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>EcuMRunMinimumDuration</SHORT-NAME>
+            <VALUE>5000</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>EcuMNvMReadAllTimeout</SHORT-NAME>
+            <VALUE>10000</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>EcuMNvMWriteAllTimeout</SHORT-NAME>
+            <VALUE>10000</VALUE>
+          </PARAMETER>
+          <PARAMETER>
+            <SHORT-NAME>EcuMDefaultShutdownTarget</SHORT-NAME>
+            <VALUE>RESET</VALUE>
+          </PARAMETER>
+        </ECUM-MODULE-CONFIGURATION>
+      </ELEMENTS>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
